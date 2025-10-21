@@ -1,11 +1,11 @@
 {
-  "name": "ghswitcher",
+  "name": "ghswap",
   "version": "1.0.0",
   "description": "Easy GitHub account switching - manage multiple GitHub accounts with seamless context switching for Git config, SSH keys, and GitHub CLI",
   "type": "module",
   "main": "./dist/index.js",
   "bin": {
-    "ghswitch": "./dist/index.js"
+    "ghswap": "./dist/index.js"
   },
   "files": [
     "dist",
@@ -36,12 +36,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/shubhamV123/ghswitcher.git"
+    "url": "git+https://github.com/shubhamV123/ghswap.git"
   },
   "bugs": {
-    "url": "https://github.com/shubhamV123/ghswitcher/issues"
+    "url": "https://github.com/shubhamV123/ghswap/issues"
   },
-  "homepage": "https://github.com/shubhamV123/ghswitcher#readme",
+  "homepage": "https://github.com/shubhamV123/ghswap#readme",
   "engines": {
     "node": ">=14.0.0"
   },

@@ -1,11 +1,11 @@
-# Publishing Guide for ghswitcher
+# Publishing Guide for ghswap
 
-This guide will walk you through publishing `ghswitcher` to npm.
+This guide will walk you through publishing `ghswap` to npm.
 
 ## Prerequisites
 
 1. **npm account**: Create one at [npmjs.com](https://www.npmjs.com/signup) if you don't have one
-2. **Verify package name availability**: Check if `ghswitcher` is available at https://www.npmjs.com/package/ghswitcher
+2. **Verify package name availability**: Check if `ghswap` is available at https://www.npmjs.com/package/ghswap
    - If taken, update the `name` field in `package.json`
 
 ## One-Time Setup
@@ -77,14 +77,14 @@ Test the package installation locally:
 
 ```bash
 # Create a test directory
-mkdir -p /tmp/test-ghswitcher
-cd /tmp/test-ghswitcher
+mkdir -p /tmp/test-ghswap
+cd /tmp/test-ghswap
 
 # Install from local package
-npm install /Users/shubhamverma/ghswitcher
+npm install /Users/shubhamverma/ghswap
 
 # Test the command
-npx ghswitch --version
+npx ghswap --version
 ```
 
 ### 5. Publish to npm
@@ -112,13 +112,13 @@ npm publish --tag alpha
 
 Check your package page:
 ```
-https://www.npmjs.com/package/ghswitcher
+https://www.npmjs.com/package/ghswap
 ```
 
 Test installation:
 ```bash
-npm install -g ghswitcher
-ghswitch --version
+npm install -g ghswap
+ghswap --version
 ```
 
 ## Post-Publication
@@ -134,7 +134,7 @@ git push origin main --tags
 
 ### 2. Create GitHub Release
 
-1. Go to: https://github.com/shubhamV123/ghswitcher/releases/new
+1. Go to: https://github.com/shubhamV123/ghswap/releases/new
 2. Select the tag you just created
 3. Add release notes
 4. Publish release
@@ -152,7 +152,7 @@ When you make changes:
 ## Package Structure
 
 ```
-ghswitcher/
+ghswap/
 ├── dist/              # Compiled output (published to npm)
 ├── index.ts           # Source code (not published)
 ├── package.json       # Package metadata
@@ -184,14 +184,14 @@ ghswitcher/
 
 ### "Package name already exists"
 
-If `ghswitcher` is taken, either:
-1. Use a scoped package: `@yourusername/ghswitcher`
+If `ghswap` is taken, either:
+1. Use a scoped package: `@yourusername/ghswap`
 2. Choose a different name
 
 Update `package.json`:
 ```json
 {
-  "name": "@yourusername/ghswitcher"
+  "name": "@yourusername/ghswap"
 }
 ```
 
@@ -223,16 +223,16 @@ npm login
 
 ```bash
 # Check package info
-npm view ghswitcher
+npm view ghswap
 
 # Check package versions
-npm view ghswitcher versions
+npm view ghswap versions
 
 # Unpublish a version (within 72 hours)
-npm unpublish ghswitcher@1.0.0
+npm unpublish ghswap@1.0.0
 
 # Deprecate a version
-npm deprecate ghswitcher@1.0.0 "Use version 1.0.1 instead"
+npm deprecate ghswap@1.0.0 "Use version 1.0.1 instead"
 
 # Update package README without version bump
 npm publish --dry-run  # Verify first
@@ -251,4 +251,4 @@ Follow [Semantic Versioning](https://semver.org/):
 ## Getting Help
 
 - npm documentation: https://docs.npmjs.com/
-- Report issues: https://github.com/shubhamV123/ghswitcher/issues
+- Report issues: https://github.com/shubhamV123/ghswap/issues

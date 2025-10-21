@@ -20,7 +20,7 @@ interface Config {
   defaultAccount?: string;
 }
 
-const CONFIG_PATH = path.join(os.homedir(), ".ghswitcher.json");
+const CONFIG_PATH = path.join(os.homedir(), ".ghswap.json");
 const SSH_CONFIG_PATH = path.join(os.homedir(), ".ssh", "config");
 
 class GitHubSwitcher {
@@ -180,9 +180,9 @@ class GitHubSwitcher {
       await this.switchAccount(this.config.defaultAccount, "global");
     } else {
       console.log("ℹ️  No directory mapping found for current location");
-      console.log('💡 Run "ghswitch" to manually select an account');
+      console.log('💡 Run "ghswap" to manually select an account');
       console.log(
-        '💡 Or set a default account in ~/.ghswitcher.json: "defaultAccount": "personal"'
+        '💡 Or set a default account in ~/.ghswap.json: "defaultAccount": "personal"'
       );
     }
   }
@@ -234,7 +234,7 @@ class GitHubSwitcher {
       console.log(`\n🎯 Default account: ${this.config.defaultAccount}`);
       console.log("   (Used when no directory mapping matches)");
     } else {
-      console.log("\n💡 Tip: Set a default account in ~/.ghswitcher.json:");
+      console.log("\n💡 Tip: Set a default account in ~/.ghswap.json:");
       console.log('   "defaultAccount": "personal"');
     }
     console.log();
@@ -248,13 +248,13 @@ class GitHubSwitcher {
 
     const hookCode = `
 # GitHub Account Switcher - Auto-switch on directory change
-ghswitch_auto() {
-  ghswitch auto 2>/dev/null
+ghswap_auto() {
+  ghswap auto 2>/dev/null
 }
 
 # Hook into directory changes
 autoload -U add-zsh-hook 2>/dev/null || true
-add-zsh-hook chpwd ghswitch_auto 2>/dev/null || PROMPT_COMMAND="ghswitch_auto; $PROMPT_COMMAND"
+add-zsh-hook chpwd ghswap_auto 2>/dev/null || PROMPT_COMMAND="ghswap_auto; $PROMPT_COMMAND"
 `;
 
     console.log(
@@ -283,9 +283,9 @@ add-zsh-hook chpwd ghswitch_auto 2>/dev/null || PROMPT_COMMAND="ghswitch_auto; $
       existingLines = existingConfig.split("\n");
     }
 
-    // Remove old ghswitcher managed blocks
-    const startMarker = "# BEGIN GHSWITCHER MANAGED BLOCK";
-    const endMarker = "# END GHSWITCHER MANAGED BLOCK";
+    // Remove old ghswap managed blocks
+    const startMarker = "# BEGIN GHSWAP MANAGED BLOCK";
+    const endMarker = "# END GHSWAP MANAGED BLOCK";
 
     let filteredLines: string[] = [];
     let inManagedBlock = false;
@@ -507,11 +507,11 @@ add-zsh-hook chpwd ghswitch_auto 2>/dev/null || PROMPT_COMMAND="ghswitch_auto; $
 
       if (projectPath) {
         console.log(`\n📁 Auto-switch enabled for: ${projectPath}`);
-        console.log(`   Just cd into that directory and run: ghswitch auto`);
+        console.log(`   Just cd into that directory and run: ghswap auto`);
       }
 
       console.log("\n🎯 Switch to this account:");
-      console.log(`   ghswitch ${accountName}\n`);
+      console.log(`   ghswap ${accountName}\n`);
 
       // Copy to clipboard if possible (macOS)
       try {
@@ -564,28 +564,28 @@ if (args.length === 0) {
 GitHub Account Switcher
 
 Usage:
-  ghswitch                    Interactive account selection
-  ghswitch <account>          Switch to specific account
-  ghswitch add                Add new account (fully automated)
-  ghswitch auto               Auto-detect based on current directory
-  ghswitch list               List all configured accounts
-  ghswitch setup              Show shell hook setup instructions
-  ghswitch ssh-config         Generate SSH config automatically
-  ghswitch ssh-init           Check SSH keys and show generation commands
-  ghswitch help               Show this help message
-  ghswitch --version          Show version number
+  ghswap                    Interactive account selection
+  ghswap <account>          Switch to specific account
+  ghswap add                Add new account (fully automated)
+  ghswap auto               Auto-detect based on current directory
+  ghswap list               List all configured accounts
+  ghswap setup              Show shell hook setup instructions
+  ghswap ssh-config         Generate SSH config automatically
+  ghswap ssh-init           Check SSH keys and show generation commands
+  ghswap help               Show this help message
+  ghswap --version          Show version number
 
 Examples:
-  ghswitch add                Add a new GitHub account (interactive)
-  ghswitch client1            Switch to client1 account
-  ghswitch                    Show menu to select account
-  ghswitch ssh-config         Auto-generate ~/.ssh/config entries
+  ghswap add                Add a new GitHub account (interactive)
+  ghswap client1            Switch to client1 account
+  ghswap                    Show menu to select account
+  ghswap ssh-config         Auto-generate ~/.ssh/config entries
       `);
       break;
     case "--version":
     case "-v":
     case "version":
-      console.log("ghswitcher v1.0.0");
+      console.log("ghswap v1.0.0");
       break;
     default:
       switcher.switchAccount(command);

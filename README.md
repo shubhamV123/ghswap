@@ -1,4 +1,4 @@
-# ghswitcher
+# ghswap
 
 A command-line tool for managing multiple GitHub accounts on the same machine. Seamlessly switch between different Git configurations, SSH keys, and GitHub CLI authentication contexts.
 
@@ -20,7 +20,7 @@ A command-line tool for managing multiple GitHub accounts on the same machine. S
 Install globally via npm:
 
 ```bash
-npm install -g ghswitcher
+npm install -g ghswap
 ```
 
 ## Quick Start
@@ -28,10 +28,11 @@ npm install -g ghswitcher
 ### 1. Add Your First Account
 
 ```bash
-ghswitch add
+ghswap add
 ```
 
 The interactive wizard will guide you through:
+
 - Account configuration
 - SSH key generation
 - SSH config setup
@@ -41,17 +42,17 @@ The interactive wizard will guide you through:
 
 ```bash
 # Interactive menu
-ghswitch
+ghswap
 
 # Direct switch
-ghswitch work
-ghswitch personal
+ghswap work
+ghswap personal
 ```
 
 ### 3. Enable Auto-Switching (Optional)
 
 ```bash
-ghswitch setup
+ghswap setup
 ```
 
 Add the output to your shell configuration file (`~/.zshrc` or `~/.bashrc`) and reload your shell.
@@ -71,21 +72,21 @@ Add the output to your shell configuration file (`~/.zshrc` or `~/.bashrc`) and 
 ### Available Commands
 
 ```bash
-ghswitch                 # Interactive account selection menu
-ghswitch <account>       # Switch to a specific account
-ghswitch add             # Add a new account with guided setup
-ghswitch auto            # Auto-detect account based on current directory
-ghswitch list            # List all configured accounts
-ghswitch setup           # Display shell hook setup instructions
-ghswitch ssh-config      # Generate SSH configuration automatically
-ghswitch ssh-init        # Check SSH keys and display generation commands
-ghswitch help            # Display help information
-ghswitch --version       # Show version number
+ghswap                 # Interactive account selection menu
+ghswap <account>       # Switch to a specific account
+ghswap add             # Add a new account with guided setup
+ghswap auto            # Auto-detect account based on current directory
+ghswap list            # List all configured accounts
+ghswap setup           # Display shell hook setup instructions
+ghswap ssh-config      # Generate SSH configuration automatically
+ghswap ssh-init        # Check SSH keys and display generation commands
+ghswap help            # Display help information
+ghswap --version       # Show version number
 ```
 
 ### Interactive Account Addition
 
-When you run `ghswitch add`, you'll be prompted for:
+When you run `ghswap add`, you'll be prompted for:
 
 1. **Account name** (e.g., "work", "personal")
 2. **Git username** (e.g., "John Doe")
@@ -94,6 +95,7 @@ When you run `ghswitch add`, you'll be prompted for:
 5. **Project directory** (e.g., "~/projects/work")
 
 The tool will then:
+
 - Generate an SSH keypair automatically
 - Add the account to your configuration
 - Update your SSH config with the host alias
@@ -104,7 +106,7 @@ The tool will then:
 ### Example Session
 
 ```bash
-$ ghswitch add
+$ ghswap add
 
 Add New GitHub Account
 
@@ -141,12 +143,12 @@ Clone repositories using:
 Auto-switch enabled for: ~/projects/work
 
 Switch to this account:
-   ghswitch work
+   ghswap work
 ```
 
 ## Configuration
 
-Configuration is stored in `~/.ghswitcher.json`:
+Configuration is stored in `~/.ghswap.json`:
 
 ```json
 {
@@ -191,10 +193,11 @@ Configuration is stored in `~/.ghswitcher.json`:
 Generate SSH configuration entries for all accounts:
 
 ```bash
-ghswitch ssh-config
+ghswap ssh-config
 ```
 
 This command will:
+
 - Generate SSH config entries for each account
 - Back up your existing `~/.ssh/config`
 - Add a managed block to your SSH config
@@ -203,7 +206,7 @@ This command will:
 The generated SSH config uses host aliases:
 
 ```
-# BEGIN GHSWITCHER MANAGED BLOCK
+# BEGIN GHSWAP MANAGED BLOCK
 
 Host github.com-personal
   HostName github.com
@@ -217,7 +220,7 @@ Host github.com-work
   IdentityFile ~/.ssh/id_rsa_work
   IdentitiesOnly yes
 
-# END GHSWITCHER MANAGED BLOCK
+# END GHSWAP MANAGED BLOCK
 ```
 
 This approach is safe to run multiple times - only the managed block is replaced, preserving your other SSH configurations.
@@ -227,7 +230,7 @@ This approach is safe to run multiple times - only the managed block is replaced
 Check which SSH keys are missing:
 
 ```bash
-ghswitch ssh-init
+ghswap ssh-init
 ```
 
 Or generate keys manually:
@@ -261,7 +264,7 @@ Switch accounts based on the current directory:
 
 ```bash
 cd ~/projects/work
-ghswitch auto
+ghswap auto
 ```
 
 ### Automatic Directory-Based Switching
@@ -269,17 +272,19 @@ ghswitch auto
 For automatic switching when changing directories:
 
 1. Generate the shell hook:
+
    ```bash
-   ghswitch setup
+   ghswap setup
    ```
 
 2. Add the output to your shell configuration:
+
    ```bash
    # For zsh
-   echo "$(ghswitch setup)" >> ~/.zshrc
+   echo "$(ghswap setup)" >> ~/.zshrc
 
    # For bash
-   echo "$(ghswitch setup)" >> ~/.bashrc
+   echo "$(ghswap setup)" >> ~/.bashrc
    ```
 
 3. Reload your shell:
@@ -301,6 +306,7 @@ cd ~/projects/work      # Automatically switches to work account
 **Problem:** SSH key not working
 
 **Solution:**
+
 ```bash
 # List currently loaded keys
 ssh-add -l
@@ -317,6 +323,7 @@ ssh -T git@github.com-work
 **Problem:** Git config not switching
 
 **Solutions:**
+
 - Verify you're in a git repository for local config changes
 - Check current settings: `git config --list`
 - Try switching with global scope explicitly
@@ -326,16 +333,18 @@ ssh -T git@github.com-work
 **Problem:** Directory-based auto-switching not working
 
 **Solutions:**
+
 - Ensure directory mappings use absolute paths or `~` prefix
 - Verify shell hooks are properly installed
 - Reload your shell after adding hooks: `source ~/.zshrc`
-- Check that directory mappings in `~/.ghswitcher.json` match your project paths
+- Check that directory mappings in `~/.ghswap.json` match your project paths
 
 ### Permission Errors
 
 **Problem:** Permission denied when accessing SSH keys
 
 **Solution:**
+
 ```bash
 # Fix SSH key permissions
 chmod 600 ~/.ssh/id_rsa_*
@@ -352,8 +361,9 @@ chmod 644 ~/.ssh/id_rsa_*.pub
 ## Security Best Practices
 
 1. **Protect your configuration file:**
+
    ```bash
-   echo ".ghswitcher.json" >> ~/.gitignore_global
+   echo ".ghswap.json" >> ~/.gitignore_global
    ```
 
 2. **Never commit tokens** - The `ghToken` field is optional and should be used with caution
@@ -364,7 +374,7 @@ chmod 644 ~/.ssh/id_rsa_*.pub
 
 ## Contributing
 
-Issues and pull requests are welcome at [github.com/shubhamV123/ghswitcher](https://github.com/shubhamV123/ghswitcher).
+Issues and pull requests are welcome at [github.com/shubhamV123/ghswap](https://github.com/shubhamV123/ghswap).
 
 ## License
 
@@ -376,5 +386,5 @@ Shubham Verma
 
 ## Support
 
-- Report issues: [GitHub Issues](https://github.com/shubhamV123/ghswitcher/issues)
-- Documentation: [GitHub Repository](https://github.com/shubhamV123/ghswitcher)
+- Report issues: [GitHub Issues](https://github.com/shubhamV123/ghswap/issues)
+- Documentation: [GitHub Repository](https://github.com/shubhamV123/ghswap)
