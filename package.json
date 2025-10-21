@@ -1,6 +1,6 @@
 {
   "name": "ghswap",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Easy GitHub account switching - manage multiple GitHub accounts with seamless context switching for Git config, SSH keys, and GitHub CLI",
   "type": "module",
   "main": "./dist/index.js",

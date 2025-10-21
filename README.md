@@ -25,37 +25,34 @@ npm install -g ghswap
 
 ## Quick Start
 
-### 1. Add Your First Account
+Get started in less than 2 minutes:
 
 ```bash
+# 1. Install
+npm install -g ghswap
+
+# 2. Add your first account
 ghswap add
-```
 
-The interactive wizard will guide you through:
-
-- Account configuration
-- SSH key generation
-- SSH config setup
-- Directory mapping
-
-### 2. Switch Between Accounts
-
-```bash
-# Interactive menu
-ghswap
-
-# Direct switch
+# 3. Switch accounts anytime
 ghswap work
 ghswap personal
+
+# 4. Clone and work normally
+git clone git@github.com:username/repo.git
+git commit -m "your changes"
+git push
 ```
 
-### 3. Enable Auto-Switching (Optional)
+That's it! The tool handles:
+- ✅ Git config (user.name, user.email)
+- ✅ SSH key management
+- ✅ GitHub CLI authentication (optional)
 
+**Optional:** Enable auto-switching based on directory:
 ```bash
-ghswap setup
+ghswap setup  # Add output to ~/.zshrc or ~/.bashrc
 ```
-
-Add the output to your shell configuration file (`~/.zshrc` or `~/.bashrc`) and reload your shell.
 
 ## Features
 
@@ -135,15 +132,14 @@ Next steps:
 4. Click "Add SSH key"
 
 Test the connection:
-   ssh -T git@github.com-work
-
-Clone repositories using:
-   git clone git@github.com-work:johndoe/repo.git
+   ssh -T git@github.com
 
 Auto-switch enabled for: ~/projects/work
 
-Switch to this account:
+Switch to this account and start working:
    ghswap work
+   git clone git@github.com:johndoe/repo.git
+   # Work normally - ghswap has configured everything!
 ```
 
 ## Configuration
@@ -249,12 +245,25 @@ cat ~/.ssh/id_rsa_work.pub
 
 ### Cloning Repositories
 
-After configuring SSH, use host aliases when cloning:
+**Simple Method (Recommended):**
+
+Just switch to your account first, then use normal GitHub URLs:
+
+```bash
+ghswap work
+git clone git@github.com:username/repo.git
+```
+
+**Advanced: Using Host Aliases (Optional)**
+
+If you prefer, you can use host aliases to specify the account in the clone URL:
 
 ```bash
 git clone git@github.com-personal:username/repo.git
 git clone git@github.com-work:username/repo.git
 ```
+
+This is useful if you want to clone repos for multiple accounts without switching, but most users won't need this.
 
 ## Auto-Switching
 

@@ -32,35 +32,24 @@ class GitHubSwitcher {
 
   private loadConfig(): Config {
     if (!fs.existsSync(CONFIG_PATH)) {
-      console.log("⚠️  Config file not found. Creating template...");
-      const template: Config = {
-        accounts: [
-          {
-            name: "personal",
-            gitName: "Your Name",
-            gitEmail: "personal@example.com",
-            sshKey: "~/.ssh/id_rsa_personal",
-            ghToken: "ghp_xxxxxxxxxxxxx", // optional
-          },
-          {
-            name: "client1",
-            gitName: "Client Name",
-            gitEmail: "you@client1.com",
-            sshKey: "~/.ssh/id_rsa_client1",
-          },
-        ],
-        directoryMappings: {
-          "~/projects/personal": "personal",
-          "~/projects/client1": "client1",
-        },
-        defaultAccount: "personal",
+      // Return empty config - let individual commands handle missing config
+      return {
+        accounts: [],
+        directoryMappings: {},
       };
-      fs.writeFileSync(CONFIG_PATH, JSON.stringify(template, null, 2));
-      console.log(`✅ Template created at ${CONFIG_PATH}`);
-      console.log("📝 Please edit it with your account details and run again.");
-      process.exit(0);
     }
     return JSON.parse(fs.readFileSync(CONFIG_PATH, "utf-8"));
+  }
+
+  private ensureConfigExists(): void {
+    if (this.config.accounts.length === 0) {
+      console.log("\n⚠️  No GitHub accounts configured yet!\n");
+      console.log("🚀 Get started:");
+      console.log("   ghswap add          Add your first account (recommended)");
+      console.log("   ghswap help         Show all commands\n");
+      console.log(`💡 Or manually create: ${CONFIG_PATH}\n`);
+      process.exit(1);
+    }
   }
 
   private expandPath(p: string): string {
@@ -188,6 +177,7 @@ class GitHubSwitcher {
   }
 
   async interactiveSwitch(): Promise<void> {
+    this.ensureConfigExists();
     console.log("\n📋 Available accounts:\n");
     this.config.accounts.forEach((acc, idx) => {
       console.log(`  ${idx + 1}. ${acc.name} (${acc.gitEmail})`);
@@ -215,6 +205,7 @@ class GitHubSwitcher {
   }
 
   listAccounts(): void {
+    this.ensureConfigExists();
     console.log("\n📋 Configured accounts:\n");
     this.config.accounts.forEach((acc) => {
       const isDefault = acc.name === this.config.defaultAccount;
@@ -498,20 +489,16 @@ add-zsh-hook chpwd ghswap_auto 2>/dev/null || PROMPT_COMMAND="ghswap_auto; $PROM
       console.log(`4. Click "Add SSH key"`);
 
       console.log("\n✨ Test the connection:");
-      console.log(`   ssh -T git@github.com-${accountName}`);
-
-      console.log("\n🚀 Clone repositories using:");
-      console.log(
-        `   git clone git@github.com-${accountName}:${githubUsername}/repo.git`
-      );
+      console.log(`   ssh -T git@github.com`);
 
       if (projectPath) {
         console.log(`\n📁 Auto-switch enabled for: ${projectPath}`);
-        console.log(`   Just cd into that directory and run: ghswap auto`);
       }
 
-      console.log("\n🎯 Switch to this account:");
-      console.log(`   ghswap ${accountName}\n`);
+      console.log("\n🎯 Start using this account:");
+      console.log(`   ghswap ${accountName}`);
+      console.log(`   git clone git@github.com:${githubUsername}/repo.git`);
+      console.log(`   # Work normally - everything is configured!\n`);
 
       // Copy to clipboard if possible (macOS)
       try {
@@ -585,7 +572,7 @@ Examples:
     case "--version":
     case "-v":
     case "version":
-      console.log("ghswap v1.0.0");
+      console.log("ghswap v1.0.1");
       break;
     default:
       switcher.switchAccount(command);
